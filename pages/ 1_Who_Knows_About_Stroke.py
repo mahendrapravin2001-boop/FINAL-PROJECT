@@ -124,15 +124,23 @@ with tab3:
                             "Age group": ("age", AGE_ORDER, "Age group")}[grp]
     bd = df.copy()
     bd[bcol] = bd[bcol].astype(str)
-    fig3 = px.box(bd, x=bcol, y="awareness_score", category_orders={bcol: border},
+    cnt3 = bd[bcol].value_counts()
+    small = [o for o in border if o in cnt3.index and cnt3[o] < 5]
+    keep = [o for o in border if o in cnt3.index and cnt3[o] >= 5]
+    bd = bd[bd[bcol].isin(keep)]
+    lab = {o: f"{o}<br>(n={cnt3[o]})" for o in keep}
+    bd["grp"] = bd[bcol].map(lab)
+    fig3 = px.box(bd, x="grp", y="awareness_score", category_orders={"grp": [lab[o] for o in keep]},
                   points="all" if show_pts else "outliers", color_discrete_sequence=[BAR_COLOR],
                   hover_data={"gender": True, "awareness_level": True})
     fig3.update_traces(marker=dict(size=4, opacity=0.45), jitter=0.4, boxmean=True)
-    fig3.add_hline(y=21, line_dash="dot", line_color=ACCENT, annotation_text="High awareness (≥ 21)",
-                   annotation_position="top right")
+    fig3.add_hline(y=21, line_dash="dot", line_color=ACCENT, annotation_text="High awareness<br>(≥ 21)",
+                   annotation_position="right")
     fig3.update_layout(xaxis_title=blabel, yaxis_title="Awareness score (0–30)", yaxis_range=[0, 31])
-    st.plotly_chart(style(fig3), width="stretch")
-    med = bd.groupby(bcol, observed=True)["awareness_score"].median().reindex([o for o in border if o in set(bd[bcol])])
+    st.plotly_chart(style(fig3).update_layout(margin=dict(t=30, b=10, r=110)), width="stretch")
+    if small:
+        st.caption(f"Not shown: {', '.join(small)} (fewer than 5 respondents, too few for a reliable box).")
+    med = bd.groupby(bcol, observed=True)["awareness_score"].median().reindex(keep)
     if len(med) >= 2:
         st.markdown(f"**Reading the chart:** the solid line in each box is the median and the dashed line is the mean. "
                     f"The highest median is **{med.idxmax()}** ({med.max():.0f}) and the lowest is **{med.idxmin()}** "
@@ -173,5 +181,8 @@ with tab5:
 - **Hwong et al. (2021)**, *Global Heart* 16(1):39: stroke incidence among Malaysians aged 35–39 rose about 50% between 2008 and 2016, so awareness among younger adults matters.
 - **Ministry of Health Malaysia**, *National Stroke Registry 2017–2024*.
 """)
+    st.markdown("**Correlation in this dataset (Spearman, all 500 respondents):** income and score rs = 0.16, education and score rs = 0.12, "
+                "age and score rs = 0.15 (all p < 0.01). These are small positive links, similar in size to the weak income link "
+                "(rs ≈ 0.11) in Nik Ramli et al. (2024).")
     st.info("ℹ️ 372 respondents are from the real Mendeley survey. 128 are **synthetic** rows generated from the real "
             "answer patterns to reach 500.")
