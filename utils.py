@@ -72,8 +72,8 @@ def kpi_cards(df: pd.DataFrame):
     items = [
         ("Respondents", f"{len(df)}", "people in the current selection", "#1f7a99"),
         ("Know what stroke means", f"{(df.knows_meaning == 'Knows meaning').mean():.1%}", "heard of it AND know its meaning", "#4fb0b5"),
-        ("High awareness", f"{(df.awareness_level == 'High').mean():.1%}", "score of 21 or more out of 30", "#e07a3f"),
-        ("Average score", f"{df.awareness_score.mean():.1f} / 30", "mean awareness score", "#12425a"),
+        ("High awareness", f"{(df.awareness_level == 'High').mean():.1%}", "score of 21 or more out of 29", "#e07a3f"),
+        ("Average score", f"{df.awareness_score.mean():.1f} / 29", "mean awareness score", "#12425a"),
     ]
     cols = st.columns(4)
     for c, (l, v, s, color) in zip(cols, items):
