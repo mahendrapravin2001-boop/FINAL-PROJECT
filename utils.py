@@ -13,7 +13,7 @@ LEVEL_COLORS = {"Low": "#d1a24b", "Medium": "#8fb8c9", "High": "#1f5f7a"}
 
 @st.cache_data
 def load_data() -> pd.DataFrame:
-    df = pd.read_csv("data/cleaned_data.csv")
+    df = pd.read_csv("cleaned_data.csv")
     df["age"] = pd.Categorical(df["age"], AGE_ORDER, ordered=True)
     df["education"] = pd.Categorical(df["education"], EDU_ORDER, ordered=True)
     df["education_group"] = pd.Categorical(df["education_group"], EDU_GROUP_ORDER, ordered=True)
