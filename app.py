@@ -36,13 +36,13 @@ with t3:
 | Missing answers | Family history blanks set to "No"; "prefer not to disclose" set to missing |
 | Outlier | One impossible height (89 cm) set to missing; one extreme score flagged and kept |
 | Categorising | Income into 3 bands, education into 3 groups, ordered age/education/income |
-| New variables | BMI and BMI class, awareness score (0–30), awareness level (Low / Medium / High) |
+| New variables | BMI and BMI class, awareness score (0–29), awareness level (Low / Medium / High) |
 """)
 with t4:
     st.markdown("""
-Each person scores **0 to 30** from 12 parts: defining stroke, risk-factor terms known, symptoms recognised
+Each person scores **0 to 29** from 12 parts: defining stroke, risk-factor terms known, symptoms recognised
 (wrong symptoms lose points), risk factors known, the right emergency action (call 999), and believing that stroke
 is serious, avoidable, treatable and recoverable.
 
-🟠 **Low** ≤ 14 · 🔵 **Medium** 15–20 · 🟢 **High** ≥ 21 (70% of the maximum)
+🟠 **Low** ≤ 14 · 🔵 **Medium** 15–20 · 🟢 **High** ≥ 21 (about 72% of the maximum)
 """)
