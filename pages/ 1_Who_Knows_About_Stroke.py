@@ -69,12 +69,12 @@ with tab1:
                                          "SD = %{customdata[1]:.2f}<extra></extra>"))
     fig.add_hline(y=overall, line_dash="dash", line_color=DEEP,
                   annotation_text=f"Overall mean {overall:.1f}", annotation_position="top left")
-    fig.update_layout(xaxis_title=title, yaxis_title="Mean awareness score (0–30)", yaxis_range=[0, 30])
+    fig.update_layout(xaxis_title=title, yaxis_title="Mean awareness score (0–29)", yaxis_range=[0, 30])
     st.plotly_chart(style(fig), width="stretch")
     if len(g) >= 2:
         h, l = g.loc[g["mean"].idxmax()], g.loc[g["mean"].idxmin()]
         st.markdown(f"**Reading the chart:** the highest average (orange bar) is **{h[col]}** ({h['mean']:.1f}) and the "
-                    f"lowest is **{l[col]}** ({l['mean']:.1f}), a gap of {h['mean'] - l['mean']:.1f} points out of 30. "
+                    f"lowest is **{l[col]}** ({l['mean']:.1f}), a gap of {h['mean'] - l['mean']:.1f} points out of 29. "
                     "Error bars show ± one standard error; the dashed line is the average of everyone selected.")
 
 # ---------- Chart 2: heatmap ----------
@@ -134,7 +134,7 @@ with tab3:
     fig3.update_traces(marker=dict(size=4, opacity=0.45), jitter=0.4, boxmean=True)
     fig3.add_hline(y=21, line_dash="dot", line_color=ACCENT, annotation_text="High awareness<br>(≥ 21)",
                    annotation_position="right")
-    fig3.update_layout(xaxis_title=blabel, yaxis_title="Awareness score (0–30)", yaxis_range=[0, 31])
+    fig3.update_layout(xaxis_title=blabel, yaxis_title="Awareness score (0–29)", yaxis_range=[0, 31])
     st.plotly_chart(style(fig3).update_layout(margin=dict(t=30, b=10, r=110)), width="stretch")
     if small:
         st.caption(f"Not shown: {', '.join(small)} (fewer than 5 respondents, too few for a reliable box).")
@@ -161,12 +161,12 @@ with tab4:
         rows.append((lab, sub.awareness_score.mean(), (sub.awareness_level == "High").mean() * 100, len(sub)))
     cols = st.columns(3)
     for col_, (lab, m, hp, n) in zip(cols, rows):
-        col_.metric(lab, f"{m:.1f} / 30", f"{m - allm:+.1f} vs everyone", help=f"{hp:.0f}% reach high awareness · n = {n}")
+        col_.metric(lab, f"{m:.1f} / 29", f"{m - allm:+.1f} vs everyone", help=f"{hp:.0f}% reach high awareness · n = {n}")
         col_.caption(f"{hp:.0f}% high awareness · n = {n}")
     prof = pd.DataFrame({"Group": [r[0] for r in rows] + ["Everyone"], "Mean": [r[1] for r in rows] + [allm]})
     fig4 = px.bar(prof, x="Mean", y="Group", orientation="h", text=prof["Mean"].round(1),
                   color="Group", color_discrete_sequence=[BAR_COLOR] * 3 + [ACCENT])
-    fig4.update_layout(showlegend=False, xaxis_range=[0, 30], xaxis_title="Mean awareness score (0–30)", yaxis_title="")
+    fig4.update_layout(showlegend=False, xaxis_range=[0, 30], xaxis_title="Mean awareness score (0–29)", yaxis_title="")
     fig4.update_traces(textposition="inside", textfont=dict(color="white", size=14))
     st.plotly_chart(style(fig4, 300), width="stretch")
     st.caption("Each card compares one characteristic at a time, so small groups do not distort the result.")
