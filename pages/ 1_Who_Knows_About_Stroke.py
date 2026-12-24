@@ -76,8 +76,6 @@ with tab1:
         st.markdown(f"**Reading the chart:** the highest average (orange bar) is **{h[col]}** ({h['mean']:.1f}) and the "
                     f"lowest is **{l[col]}** ({l['mean']:.1f}), a gap of {h['mean'] - l['mean']:.1f} points out of 30. "
                     "Error bars show ± one standard error; the dashed line is the average of everyone selected.")
-    st.caption("Only the top income band (above RM 10,000) stands clearly higher, so avoid saying "
-               "'more income always means more awareness'.")
 
 # ---------- Chart 2: heatmap ----------
 with tab2:
