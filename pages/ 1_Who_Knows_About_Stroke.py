@@ -114,4 +114,4 @@ with st.expander("📚 Supporting evidence from other studies"):
 """)
 with st.expander("ℹ️ About the data (read before quoting numbers)"):
     st.markdown("372 respondents are from the real Mendeley survey. 128 are **synthetic** rows generated from the real "
-                "answer patterns to reach 500. Use the *Data source* filter to see real-only results.")
+                "answer patterns to reach 500.")
