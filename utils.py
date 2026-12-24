@@ -24,13 +24,7 @@ def load_data() -> pd.DataFrame:
 
 def sidebar_filters(df: pd.DataFrame) -> pd.DataFrame:
     """Draw the shared sidebar filters and return the filtered data."""
-    st.sidebar.header("Filters")
-    src = st.sidebar.radio("Data source", ["All (500)", "Real survey only (372)", "Synthetic only (128)"],
-                           help="372 responses come from the Mendeley survey; 128 are synthetic rows added to reach 500.")
-    if src.startswith("Real"):
-        df = df[df.data_source == "Real (Mendeley)"]
-    elif src.startswith("Synthetic"):
-        df = df[df.data_source == "Synthetic"]
+
     inc = st.sidebar.multiselect("Household income", INCOME_ORDER, default=INCOME_ORDER)
     edu = st.sidebar.multiselect("Education", EDU_GROUP_ORDER, default=EDU_GROUP_ORDER)
     age = st.sidebar.multiselect("Age group", AGE_ORDER, default=AGE_ORDER)
